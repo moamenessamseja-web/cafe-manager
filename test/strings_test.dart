@@ -1,5 +1,5 @@
-import 'package:app_template/domain/language.dart';
-import 'package:app_template/ui/strings.dart';
+import 'package:cafe_manager/domain/language.dart';
+import 'package:cafe_manager/ui/strings.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final _arabicLetter = RegExp(r'[\u0600-\u06FF]');
