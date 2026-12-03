@@ -94,18 +94,16 @@ class _EmployeeCard extends StatelessWidget {
         ]),
         if (day != null) ...[
           const SizedBox(height: Tk.s8),
-          Row(children: [
+          // Wrap, not Row: three labelled chips do not fit one line on a 320px phone.
+          Wrap(spacing: Tk.s8, runSpacing: Tk.s8, children: [
             for (final s in AttendanceStatus.values)
-              Padding(
-                padding: const EdgeInsetsDirectional.only(end: Tk.s8),
-                child: ChoiceChip(
-                  avatar: Icon(s == AttendanceStatus.present ? Icons.check : Icons.close, size: 18),
-                  label: Text(attendanceLabel(s)),
-                  selected: today == s,
-                  onSelected: (_) => c.run(context, () async {
-                    await c.book.markAttendance(employeeId: employee.id, status: s);
-                  }),
-                ),
+              ChoiceChip(
+                avatar: Icon(s == AttendanceStatus.present ? Icons.check : Icons.close, size: 18),
+                label: Text(attendanceLabel(s)),
+                selected: today == s,
+                onSelected: (_) => c.run(context, () async {
+                  await c.book.markAttendance(employeeId: employee.id, status: s);
+                }),
               ),
           ]),
         ],
