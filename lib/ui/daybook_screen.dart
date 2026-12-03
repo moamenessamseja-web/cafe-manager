@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../domain/labels.dart';
 import '../domain/models.dart';
-import '../domain/money.dart';
 import '../domain/reports.dart';
 import 'controller.dart';
 import 'tokens.dart';

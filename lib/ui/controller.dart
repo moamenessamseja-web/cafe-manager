@@ -5,6 +5,7 @@ import '../data/platform.dart';
 import '../domain/book.dart';
 import '../domain/models.dart';
 import '../domain/notifications.dart';
+import '../domain/store.dart';
 import 'widgets.dart';
 
 /// Connects the screens to the book. Every action goes through [run]: the success message appears only after the
