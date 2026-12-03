@@ -85,6 +85,8 @@ void main() {
     expect(c.data.openDay, isNotNull);
 
     await tester.scrollUntilVisible(find.text('بيع نقدي'), 200, scrollable: find.byType(Scrollable).first);
+    // The scroll moves the button; wait for the frame, or the tap still uses the old position.
+    await tester.pumpAndSettle();
     await tester.tap(find.text('بيع نقدي'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, '500');
@@ -103,6 +105,8 @@ void main() {
     await tester.pumpWidget(CafeManagerApp(controller: c));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('مصروف'), 200, scrollable: find.byType(Scrollable).first);
+    // The scroll moves the button; wait for the frame, or the tap still uses the old position.
+    await tester.pumpAndSettle();
     await tester.tap(find.text('مصروف'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, '100');
@@ -121,6 +125,8 @@ void main() {
     await tester.pumpWidget(CafeManagerApp(controller: c));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('بيع نقدي'), 200, scrollable: find.byType(Scrollable).first);
+    // The scroll moves the button; wait for the frame, or the tap still uses the old position.
+    await tester.pumpAndSettle();
     await tester.tap(find.text('بيع نقدي'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, 'abc');
