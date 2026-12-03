@@ -16,7 +16,7 @@ Evidence levels: *read* < *sanity* < *CI* < *artifact inspected* < *owner's devi
 | Item | Status | Notes (evidence, build, limits) |
 |---|---|---|
 | Domain model (money, shifts, day closing, journal, reports, backup) | Implemented, not yet verified | built in 1309b18, pure-Dart tests green in CI (run 46874533703 and later); never run on a device |
-| Café Manager screens (today, shifts, closing, accounts, team, shortages, reports, backup, identity) | Implemented, not yet verified | built in e571cff + e6075e6; 66 tests passed / 6 widget tests failed in run 47104814473; the six failures are fixed in `agent/fix-widget-tests` (CI pending) |
+| Café Manager screens (today, shifts, closing, accounts, team, shortages, reports, backup, identity) | Implemented, not yet verified | built in e571cff + e6075e6; 66 tests passed / 6 widget tests failed in run 47104814473; the six failures are fixed in `agent/fix-widget-tests` (CI green on 6fce5c1, run 47122608253) |
 | Attendance chips on a small phone | Implemented, not yet verified | `Wrap` instead of `Row` (`agent/fix-widget-tests`); the 1.7px overflow on 320x640 was real (run 47104814473) |
 | Weekly-report switch (المزيد) | Implemented, not yet verified | own transparent Material so the ink is visible (`agent/fix-widget-tests`); Flutter reported the invisible-ink error (run 47104814473) |
 | Quick actions (بيع نقدي / مصروف …) on the today screen | Implemented, not yet verified | the widget test could not reach the button before the scroll fix (`agent/fix-widget-tests`); a human scrolls, the test did not |
@@ -28,4 +28,4 @@ Evidence levels: *read* < *sanity* < *CI* < *artifact inspected* < *owner's devi
 | 2 | e571cff | red (analyze) | not tested |
 | 3 | e6075e6 | red (6 widget tests failed) | not tested |
 | 4 | 1c8599b | red (analyze: tests moved out of `test/`) | not tested |
-| 5 | agent/fix-widget-tests | pending | not tested |
+| 5 | 6fce5c1 (agent/fix-widget-tests) | green (run 47122608253: analyze + tests + APK + memory audit) | not tested |
