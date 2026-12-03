@@ -15,10 +15,17 @@ Evidence levels: *read* < *sanity* < *CI* < *artifact inspected* < *owner's devi
 ## 2. App features
 | Item | Status | Notes (evidence, build, limits) |
 |---|---|---|
-| Template baseline app (hello screen, Arabic/English strings, storage interface) | Implemented, not yet verified | inherited from the template; analyze + tests ran green in CI; not run on a device from this repo |
-| Café features (employees, suppliers, receivables, reminders, daily follow-up as described in the copied README) | Not started | the owner has not yet asked for them here |
+| Domain model (money, shifts, day closing, journal, reports, backup) | Implemented, not yet verified | built in 1309b18, pure-Dart tests green in CI (run 46874533703 and later); never run on a device |
+| Café Manager screens (today, shifts, closing, accounts, team, shortages, reports, backup, identity) | Implemented, not yet verified | built in e571cff + e6075e6; 66 tests passed / 6 widget tests failed in run 47104814473; the six failures are fixed in `agent/fix-widget-tests` (CI pending) |
+| Attendance chips on a small phone | Implemented, not yet verified | `Wrap` instead of `Row` (`agent/fix-widget-tests`); the 1.7px overflow on 320x640 was real (run 47104814473) |
+| Weekly-report switch (المزيد) | Implemented, not yet verified | own transparent Material so the ink is visible (`agent/fix-widget-tests`); Flutter reported the invisible-ink error (run 47104814473) |
+| Quick actions (بيع نقدي / مصروف …) on the today screen | Implemented, not yet verified | the widget test could not reach the button before the scroll fix (`agent/fix-widget-tests`); a human scrolls, the test did not |
 
 ## Verification log
 | Build | Commit | CI | Device |
 |---|---|---|---|
 | 1 | 5409faa | green (Build APK + memory audit) | not tested |
+| 2 | e571cff | red (analyze) | not tested |
+| 3 | e6075e6 | red (6 widget tests failed) | not tested |
+| 4 | 1c8599b | red (analyze: tests moved out of `test/`) | not tested |
+| 5 | agent/fix-widget-tests | pending | not tested |
