@@ -1,25 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
-import 'domain/language.dart';
-import 'ui/strings.dart';
+import 'ui/controller.dart';
+import 'ui/setup_screen.dart';
+import 'ui/shell.dart';
+import 'ui/theme.dart';
 
-class App extends StatelessWidget {
-  const App({super.key});
+class CafeManagerApp extends StatelessWidget {
+  const CafeManagerApp({super.key, required this.controller});
+  final AppController controller;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      onGenerateTitle: (_) => S.appName,
+      title: 'مدير الكافيه',
       debugShowCheckedModeBanner: false,
-      locale: Locale(AppLanguage.code),
-      supportedLocales: const [Locale('ar'), Locale('en')],
-      localizationsDelegates: const [
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      home: Scaffold(body: Center(child: Text(S.hello))),
+      theme: buildTheme(),
+      locale: const Locale('ar', 'EG'),
+      supportedLocales: const [Locale('ar', 'EG')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      home: ListenableBuilder(
+        listenable: controller,
+        builder: (context, _) => controller.profile == null ? SetupScreen(controller: controller) : Shell(controller: controller),
+      ),
     );
   }
 }

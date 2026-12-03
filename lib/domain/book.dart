@@ -90,6 +90,7 @@ class CafeBook {
     bool clearAccent = false,
     String? currencyLabel,
     List<ShiftDef>? shiftDefs,
+    bool? weeklyReport,
   }) async {
     final cur = data.profile;
     if (cur == null) throw const RuleViolation('noProfile', 'لم يتم إعداد بيانات النشاط بعد');
@@ -109,6 +110,7 @@ class CafeBook {
       clearAccent: clearAccent,
       currencyLabel: currencyLabel,
       shiftDefs: shiftDefs,
+      weeklyReport: weeklyReport,
     );
     await _commit([Change(Col.profile, p.id, p.toJson()), _audit('profile.update', Col.profile, p.id)]);
     return p;

@@ -132,6 +132,7 @@ class Profile {
     this.accentColor,
     this.currencyLabel = 'جنيه',
     this.shiftDefs = const [],
+    this.weeklyReport = true,
   });
   final String businessId;
   final String name;
@@ -143,6 +144,9 @@ class Profile {
   final String currencyLabel;
   final List<ShiftDef> shiftDefs;
 
+  /// Friday 10:00 local reminder "your weekly summary is ready".
+  final bool weeklyReport;
+
   String get id => 'main';
 
   Profile copyWith({
@@ -153,6 +157,7 @@ class Profile {
     bool clearAccent = false,
     String? currencyLabel,
     List<ShiftDef>? shiftDefs,
+    bool? weeklyReport,
   }) =>
       Profile(
         businessId: businessId,
@@ -162,6 +167,7 @@ class Profile {
         accentColor: clearAccent ? null : (accentColor ?? this.accentColor),
         currencyLabel: currencyLabel ?? this.currencyLabel,
         shiftDefs: shiftDefs ?? this.shiftDefs,
+        weeklyReport: weeklyReport ?? this.weeklyReport,
       );
 
   Map<String, dynamic> toJson() => {
@@ -172,6 +178,7 @@ class Profile {
         'accent': accentColor,
         'currency': currencyLabel,
         'shiftDefs': shiftDefs.map((e) => e.toJson()).toList(),
+        'weeklyReport': weeklyReport,
       };
   factory Profile.fromJson(Map<String, dynamic> j) => Profile(
         businessId: j['businessId'] as String,
@@ -183,6 +190,7 @@ class Profile {
         shiftDefs: ((j['shiftDefs'] as List?) ?? const [])
             .map((e) => ShiftDef.fromJson(Map<String, dynamic>.from(e as Map)))
             .toList(),
+        weeklyReport: (j['weeklyReport'] as bool?) ?? true,
       );
 }
 
