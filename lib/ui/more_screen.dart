@@ -48,26 +48,31 @@ class MoreScreen extends StatelessWidget {
             child: Column(children: [
               tile(Icons.storefront_outlined, 'هوية الكافيه', 'الاسم والشعار واللون', IdentityScreen(controller: c)),
               tile(Icons.schedule, 'الشيفتات', p.shiftDefs.isEmpty ? 'لم يتم تعريف شيفتات' : '${p.shiftDefs.length} شيفت معرّف', ShiftDefsScreen(controller: c)),
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: const Text('تذكير تقرير الجمعة'),
-                subtitle: const Text('إشعار كل جمعة 10 صباحًا: ملخص أسبوعك جاهز'),
-                value: p.weeklyReport,
-                onChanged: (v) async {
-                  final messenger = ScaffoldMessenger.of(context);
-                  if (v) {
-                    final granted = await c.reminder.backend.requestPermission();
-                    if (!granted) {
-                      toast(messenger, 'لم يتم السماح بالإشعارات من إعدادات الهاتف', error: true);
-                      return;
+              // Its own Material: inside the Panel's coloured box the switch paints its
+              // ink on the panel background, where it stays invisible (Flutter reports it).
+              Material(
+                type: MaterialType.transparency,
+                child: SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('تذكير تقرير الجمعة'),
+                  subtitle: const Text('إشعار كل جمعة 10 صباحًا: ملخص أسبوعك جاهز'),
+                  value: p.weeklyReport,
+                  onChanged: (v) async {
+                    final messenger = ScaffoldMessenger.of(context);
+                    if (v) {
+                      final granted = await c.reminder.backend.requestPermission();
+                      if (!granted) {
+                        toast(messenger, 'لم يتم السماح بالإشعارات من إعدادات الهاتف', error: true);
+                        return;
+                      }
                     }
-                  }
-                  if (!context.mounted) return;
-                  final ok = await c.run(context, () async {
-                    await c.book.updateProfile(weeklyReport: v);
-                  });
-                  if (ok) await c.syncReminder();
-                },
+                    if (!context.mounted) return;
+                    final ok = await c.run(context, () async {
+                      await c.book.updateProfile(weeklyReport: v);
+                    });
+                    if (ok) await c.syncReminder();
+                  },
+                ),
               ),
             ]),
           ),
