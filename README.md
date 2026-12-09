@@ -2,81 +2,73 @@
 
 | | |
 |---|---|
-| App name | Café Manager |
+| App name | Café Manager (مدير الكافيه) |
 | Flutter project name | `cafe_manager` |
 | Android application ID | `com.moamen.cafe_manager` |
+| Flutter / Dart | 3.47.9 / 3.13.7 (pinned in CI) |
 | Created from | [Flutter-App-Template](https://github.com/moamenessamseja-web/Flutter-App-Template) (build pipeline: [Flutter-Android-Build](https://github.com/moamenessamseja-web/Flutter-Android-Build)) |
 
-> **Status:** the app is at the template baseline (minimal app, tests, CI). The section below is the README of
-> [manager-assistant-ready](https://github.com/moamenessamseja-web/manager-assistant-ready), copied unchanged as the
-> starting description. It describes *that* app (its features, its package name `com.moamen.manager_assistant`, its
-> Flutter version and its release process), **not what is implemented here yet**. Where it differs from this repository,
-> this table and `AGENTS.md` are the truth.
+> **Status (2026-12-09):** the screens below are implemented, the CI build is green (analyze + tests +
+> release APK), and the owner installed the APK on an Android phone and checked it. The data lives only on
+> the phone — keep a backup file if it matters.
 
----
+## What it is
 
-# Manager Assistant
-
-**Easier Management. Clearer Follow-up. Less Administrative Clutter.**
-
-An Arabic-first app for independent cafés and small businesses. It replaces the paper notebook and the scattered
-WhatsApp notes with one place where the owner records what happens during the day and sees what needs attention.
-
-العربية: [README_AR.md](README_AR.md)
+Café Manager is an Arabic-first, offline app for a café owner: the paper notebook and the scattered
+WhatsApp notes, replaced by one place where the day is recorded and the money is followed up.
+The first run asks only for the café name, then the app opens on the day.
 
 ## What it helps you manage
 
 | Area | What you can do |
 |---|---|
-| **Employees** | Attendance and check-out, advances, deductions, bonuses, tips (kept separate from wages), pay by month / day / shift / hour, shift length and pattern (8 h, 12 h, fixed, rotating) |
-| **Suppliers** | Deliveries (expected and received), purchases, payments, outstanding balance per supplier |
-| **Customer receivables** | Customers, credit sales and extra charges, partial or full payments, opening balances, balance and history per customer |
-| **Commitments & reminders** | Local reminders; a customer's *promise to pay* is tracked as a reminder and never changes the balance until a payment is recorded |
-| **Daily follow-up** | A Today screen and a weekly Brief that separate *what is owed right now* from *what moved this week* |
+| **The day** | Open the day with the cash in the drawer, record every operation from the quick actions, close the shift with the counted cash (the app shows the difference), close the day, and re-open a closed day or shift with a reason |
+| **Customers — فلوس لينا** | Credit sales and collections on one balance per customer, with the history and a shareable statement |
+| **Suppliers — فلوس علينا** | Deliveries and payments, the outstanding balance per supplier, the statement |
+| **Employees — الفريق** | Attendance (حاضر / غائب), advances and their repayments kept apart from wages, the remaining advance per employee |
+| **Shortages — النواقص** | The items to buy and their status (to buy → ordered → bought), with the usual supplier; it never touches money |
+| **Reports — المزيد** | The weekly report, the day book of every operation, the history of closings, and the statement of any customer, supplier or employee — previewed and shared as text |
+| **Your data — المزيد** | The café identity (name, logo, colour), the shift definitions, a Friday-morning weekly report reminder, and a backup file you can share and restore (a damaged or foreign file is rejected before anything changes) |
 
-### Typing or speaking an entry
+### The rules the app follows
 
-The chat accepts short Egyptian Arabic sentences and turns them into the same records the manual screens create:
-
-```
-ضيف على حموده ١٠٠ جنيه طلبات بتاريخ ٢٠ نوفمبر     → credit sale
-جمال دفع ٢٠٠ جنيه                                  → customer payment
-فكرني صبحي هيدفع ٤٠٠ بكرة الساعة ٥ مساءً            → reminder (balance unchanged)
-حساب جمال كام؟   /   مين عليه فلوس؟                 → balance / who owes
-```
-
-How it works: a **local, rule-based Arabic command engine** (normalisation of Arabic text and digits, intent rules,
-field extraction, name matching). It runs on the phone. It does not use any AI service, needs no account and no
-API key, and makes no network calls to understand a sentence.
-
-Safety rules the engine follows: it never guesses a missing name, amount, date or direction; it asks a short
-question (with tap buttons) instead; a quantity is never read as money; every saved operation is idempotent so a
-retry or a double tap cannot record it twice. Success is reported only after the record is actually saved.
+- **Every operation means exactly one thing.** A credit sale raises the customer's balance and does not
+  touch the cash; a supplier payment is not a new delivery; an advance is neither a salary nor an expense.
+- **Nothing is deleted silently.** A mistake is voided (with a reason) or amended; the original stays as
+  superseded and the audit trail keeps both.
+- **The cash is always checkable.** Expected cash in the drawer = opening cash + recorded cash in −
+  recorded cash out. Closing a shift compares that with the counted cash and shows the difference.
+- **Offline only.** No account, no server, no network calls; the reminder is a local notification.
 
 ## Limitations (please read before selling or deploying)
 
-- **Data lives on the device only.** There is no cloud sync and no multi-device or multi-user business account.
-  If the phone is lost, reset or the app is uninstalled, the data is lost.
-- **No backup/restore yet.** Until a verified backup feature exists, do not describe the app as having one.
-- **Changing the app identity creates a separate installation.** Version `com.moamen.manager_assistant` installs
-  *next to* older test builds (`com.example…`) and does not carry their data over.
-- **Voice input depends on the phone's own speech service** (and on Arabic being available on it). Recognised text
-  is placed in the text box for review and is **never sent automatically**. Typing always works, and the keyboard's
-  dictation button is a valid alternative.
-- The command engine understands common phrasings, **not every sentence**. When it does not understand, it says so.
-- Not a POS, not an inventory system, and **not a legally certified accounting or payroll system**. Figures are
-  operational records to help the owner follow up.
-- Android is the verified platform. iOS configuration exists but has only been compile-checked, never run on a device.
+- **The data lives on this phone only.** There is no cloud sync and no multi-user account. If the phone
+  is lost, reset, or the app is uninstalled, the data is gone — unless you kept a backup file.
+- **No chat and no voice entry.** Entries are made from the screens (a quick action opens the form).
+  This app has no Arabic command engine and no speech input.
+- **Not a POS, not an inventory system, and not a legally certified accounting or payroll system.**
+  The figures are operational records to help the owner follow up.
+- **Android is the verified platform.** iOS is not configured for this app.
+- **The launcher icon is still the default Flutter icon**, and the release APK is signed with the shared
+  debug key (fine for testing, not for publishing). A real icon and a private release key are deliberate
+  later steps before any store release.
 
 ## For developers
 
-- Flutter 3.47.7 (pinned in CI), Dart 3.13. Local storage via `shared_preferences`, notifications via
-  `flutter_local_notifications`, voice via `speech_to_text`.
-- `lib/services/local_command_parser.dart` — deterministic parser; `assistant_controller.dart` — validation and
-  execution; `storage_service.dart` — serialised, verified writes.
-- Offline test suite: `flutter test --exclude-tags live`. The parser and pure models can also be tested with plain
-  Dart.
-- The Android project is generated in CI (`flutter create --org com.moamen --project-name manager_assistant`);
-  application id **`com.moamen.manager_assistant`**.
-- Builds: Actions → "Build APK" produces a release APK (analyze + tests first) and publishes it as a GitHub Release for manual download. Signing: Flutter's default (debug) key — not a production signing identity; a private release key is a deliberate later step before any store release.
-- Project memory and verification evidence live in `.agent/`.
+- Flutter 3.47.9 / Dart 3.13.7 (pinned in CI). Packages: `flutter_local_notifications` (the Friday
+  reminder), `timezone`, `share_plus` (sharing reports and backups), `file_selector` + `path_provider`
+  (the backup file), `url_launcher`.
+- Layers: `lib/domain` (pure Dart — money, shifts, closing, journal, reports; no Flutter imports, unit
+  tested without a device), `lib/data` (storage behind an interface: journal store, backup, platform
+  seams), `lib/ui` (one Arabic/English strings table, screens and widgets).
+- Tests: `flutter test` runs in CI (pure logic + widget tests: the first-run setup, RTL and English
+  digits, the quick actions, a failed save, and layout on 320x640 / 360x780 / 412x915). The pure-Dart
+  ones also run locally through the gateway script.
+- The Android project is **not committed**: CI runs `flutter create --platforms=android --project-name
+  cafe_manager --org com.moamen`, then `tool/ci_android.sh` injects the launcher label "Café Manager"
+  and the notification permissions; the application id is **`com.moamen.cafe_manager`**.
+- Builds: Actions → "Build APK" runs analyze + tests, then produces a release APK (`app-release.apk`)
+  published as a **run artifact** (the run page → Artifacts → `android-apk`) for manual download —
+  there are no GitHub Releases.
+- Project memory and the verification evidence live in `.agent/`; the engineering method is shared in
+  [Flutter-Android-Build](https://github.com/moamenessamseja-web/Flutter-Android-Build).

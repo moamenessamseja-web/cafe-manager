@@ -22,3 +22,8 @@ If a lesson is useful beyond this project, tell the owner it should go into the 
 - Cause found (and how it was proven; say "unknown" when it is): the three attendance chips sat in a `Row`; their labels do not fit one narrow line (run 47104814473, reason "overflow on الفريق").
 - What to do next time: use `Wrap` for groups of chips (the app already does it elsewhere).
 - Test/guard added: the overflow test now runs on 320x640, 360x780 and 412x915.
+
+## L5. The README described another app
+- Cause found (and how it was proven; say "unknown" when it is): the brief asked for the README to be copied from manager-assistant-ready, and the copy kept *that* app's package, chat/voice engine, Flutter version and release process — the identity table at the top was treated as if it made the file about this app. The owner had to ask for the rewrite (2026-12-09).
+- What to do next time: a copied README is a starting point, not a description — rewrite the body to the app that exists, or say plainly that it does not apply. The owner's bar was "even two lines": a short honest description beats a long foreign one.
+- Test/guard added: a rule in `ENGINEERING_RULES.md` §6 (process); no automatic check yet.

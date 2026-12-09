@@ -48,6 +48,7 @@ Before adding a model/service/screen: grep for an existing one. Extend before cr
 - After every green build update: STATE, `implementation.md`, CHANGELOG, HANDOFF. Archive, never delete.
 - Final report: plain language · what changed · verified (level) · needs device test · deliberately not done · decisions needed.
 - Secrets: use tokens only via transient headers; never write to files/remotes/logs; tell the owner to revoke.
+- A README (or any doc) copied from another project is not a description of this one: rewrite the body to what exists here, or state plainly that it does not apply. The identity table at the top is not enough.
 
 ## 7. Owner-frozen / out of scope
 (see `DECISIONS.md` — keep the list there, one source of truth)

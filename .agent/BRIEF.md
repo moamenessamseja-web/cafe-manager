@@ -21,3 +21,12 @@
 - Language / tone: Egyptian Arabic, technical terms in English; reports in Arabic, short.
 - Technical level: not a programmer; works from a phone; installs the APK manually and replies with confirmation and requested changes.
 - Pet peeves: false "done" claims; stopping at obstacles; wants complete, verified delivery.
+
+## 2026-12-09 — owner's request (verbatim)
+> نزلت (apk) مانيوال وكله فل. المطلوب عمليات الدمج المطلوبة كما ذكرت انت وتغيير الريدمي، ليصف كافيه مانجير حتي لو بسطرين، تحدث ملفات فولدر (.agent) والدمج ع الفرع الرئييسي.
+
+**Engineering reading (mine, not the owner's):**
+- The owner installed the release APK by hand and confirms the app works → the **device** level is reached, so merging into `main` is authorised (the gateway rule: merge to `main` only after the owner device-tested).
+- "عمليات الدمج المطلوبة كما ذكرت انت" = the two merges named in the last report: PR #2 → `agent/init-cafe-manager`, then PR #1 → `main`.
+- "تغيير الريدمي، ليصف كافيه مانجير حتي لو بسطرين" = the README must describe *this* app; the bar is low, but the copied foreign text is no longer acceptable. Done: the README now describes Café Manager (screens, rules, limitations, build pipeline).
+- "تحدث ملفات فولدر (.agent)" = the project memory must reflect this session: state, handoff, changelog, inventory, decisions, lessons.

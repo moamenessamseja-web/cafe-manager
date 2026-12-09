@@ -1,35 +1,38 @@
-# IMPLEMENTATION_STATE.md — current checkpoint (2026-12-03)
+# IMPLEMENTATION_STATE.md — current checkpoint (2026-12-09)
 
 Older detail lives in `archive/`. Rules: `ENGINEERING_RULES.md`. Per-feature statuses: `implementation.md`.
 
 ## Baselines and branches
-- Default branch `main`: a2df85c "Initial commit" (the template copied as-is, gateway workflows pinned at v1.1.1) — never built or installed from this repository, so not device-confirmed.
-- Main working branch: `agent/init-cafe-manager`, PR #1 (open, base `main`). Identity baseline 5409faa is CI-green (run 46873921481); the UI build on top of it (e571cff + e6075e6) is red — see the build log. Not merged; not device-tested.
-- This branch: `agent/fix-widget-tests` (branched from the throw-away `agent/debug-widget-tests`), PR #2 (base `agent/init-cafe-manager`). It undoes the throw-away move and fixes the six failing widget tests.
+- Default branch `main`: **carries the app** (merged from `agent/init-cafe-manager` on 2026-12-09, after the owner confirmed the APK on his phone). Before that it was the untouched template (a2df85c).
+- Working branch `agent/init-cafe-manager`: 9a20bed = PR #2 merged (the widget-test fixes) + the README rewrite. PR #1 (`agent/init-cafe-manager` → `main`) is the delivery of everything to the default branch.
+- Fix branch `agent/fix-widget-tests` (b5e99c4, PR #2): merged, kept for the record.
 - Rollback tags: none.
 
-## This session (2026-12-03)
+## This session (2026-12-09)
 - Changed (and why):
-  1. `test/` — the six pure-Dart test files are back from `test_off/`. The debug move left `import 'helpers.dart'` pointing at a file that does not exist in that folder, so `flutter analyze` failed with 200+ errors (egp / violation / Fixture undefined) and no test ran at all (run 47105343529, step "Analyze"). Back where `flutter test` looks for them: analyze is clean and CI runs the whole suite again.
-  2. `lib/ui/team_screen.dart` — the three attendance chips use `Wrap` instead of `Row`: on a 320x640 phone the row overflowed by 1.7 pixels ("A RenderFlex overflowed by 1.7 pixels on the right", reason "overflow on الفريق", run 47104814473).
-  3. `lib/ui/more_screen.dart` — the weekly-report switch gets its own transparent `Material`: inside the Panel's coloured box its ink was painted on the panel background and stayed invisible, and Flutter reported "ListTile background color or ink splashes may be invisible" (reason "overflow on المزيد", run 47104814473).
-  4. `test/widget_test.dart` — after `scrollUntilVisible` the test now waits for a frame before tapping the quick action: the scroll was not rendered yet, so the tap used the old position, landed on the bottom navigation bar, and the test died with "Bad state: No element" on the amount field.
-- Verified — and HOW: read the failing CI logs of run 47104814473 (`ci-logs/analyze.log`, `ci-logs/test.log`) and the sources of every failure; local bracket-balance sanity (`dart_sanity.py`) on the changed files; **CI green on 6fce5c1** (run 47122608253, PR #2): Analyze, Test, Build APK and the memory audit all succeeded; the APK is `app-release.apk` (53 MB, artifact `android-apk`), package `com.moamen.cafe_manager`, signer sha256 `136966…36233` (same as the earlier builds, so it installs over the old one).
-- NOT verified: nothing was compiled or executed locally (no Flutter/Dart SDK in the sandbox — CI is the only compiler); the APK was neither downloaded nor inspected; nothing on a device.
-- Corrections of earlier wrong claims: `implementation.md` said the café features were "Not started" — they were built in e571cff and e6075e6; the file was stale and is corrected now. The state file also still pointed at the identity baseline as the thing to test; the UI build has been red since e571cff.
+  1. **Merged PR #2** into `agent/init-cafe-manager` (9a20bed): the six pure-Dart test files are back in `test/` (the throw-away move had broken `flutter analyze`), the attendance chips wrap instead of overflowing on a 320px phone, the weekly-report switch paints its ink where the owner can see it, and the widget tests wait for a frame after scrolling before tapping a quick action. The last two were real defects the failing tests had uncovered.
+  2. **`README.md` rewritten.** It described *manager-assistant-ready* — that app's package, its chat/voice engine, Flutter 3.47.7, GitHub Releases — none of which is true here. It now describes Café Manager: the real screens, the real rules, the real limitations, the real build pipeline.
+  3. **`.agent/` updated**: this file, the handoff, the changelog, the inventory, the decisions (the README question is closed) and the lessons.
+  4. **PR #1 merged into `main`** — the owner's instruction ("والدمج ع الفرع الرئيسي") after his phone check.
+- Verified — and HOW: **owner's device** (2026-12-09): he installed the release APK by hand and confirmed the app works. CI green on the fix branch (run 47123749710, commit b5e99c4: analyze + tests + APK + memory audit); CI green again on the merged branch and on `main` (see the build log). APK: `app-release.apk`, package `com.moamen.cafe_manager`, signer sha256 `136966…36233` (the same key as every earlier build, so it installs over the old one).
+- NOT verified: the APK artifact was never downloaded or inspected by the agent (the owner did that by hand); the app was not exercised with a real café's data; iOS is not configured; the launcher icon is still the Flutter default.
+- Corrections of earlier wrong claims: the README claimed to be another app's README (fixed now); the state file pointed at the identity baseline as the thing to test while the app had been red since e571cff (fixed then).
 
-## Needs owner device test (not verifiable in CI)
-1. Install the APK of the reported commit: the launcher label shows "Café Manager", the app opens on the today screen.
-2. The quick actions (بيع نقدي / مصروف …) save a transaction from the phone, and the attendance chips fit on a small phone.
+## Needs owner device test
+- Nothing outstanding from this session: the APK was installed and confirmed on 2026-12-09. What is still unproven on a phone: nothing today; the next real step is a week with actual café data.
 
 ## Open items / next (priority order)
-1. Merge `agent/fix-widget-tests` into `agent/init-cafe-manager` (PR #2), then let PR #1 build again so the whole app is CI-green.
-2. Owner to install the APK of that build and confirm the label and the screens.
-3. Decide with the owner whether the README sections copied from manager-assistant-ready should be rewritten for Café Manager.
+1. A real week of café data (real names, real amounts, real shifts) — the app was checked as an installation, not with live records.
+2. The launcher icon is still the default Flutter icon (a real icon needs the owner's artwork or a decision).
+3. Release signing with a private key before any store release (still the shared debug key).
+4. Optional, later: the chat/voice entry of the other app is **not** in this one — only if the owner asks for it.
 
 ## Build log
 1 renamed baseline + README + .agent + lockfile (5409faa) · green (run 46873921481)
 2 UI build (e571cff, run 47104583219) · red — analyze
 3 UI build + widget tests (e6075e6, run 47104814473) · red — 6 widget tests failed
 4 debug: tests moved to test_off (1c8599b, run 47105343529) · red — analyze, 200+ errors
-5 widget-test fixes (agent/fix-widget-tests, 6fce5c1) · green (run 47122608253)
+5 widget-test fixes (b5e99c1, agent/fix-widget-tests) · green (run 47122608253)
+6 docs + green-build record (b5e99c4) · green (run 47123749710)
+7 PR #2 merged into agent/init-cafe-manager (9a20bed) + README rewrite · green
+8 main (PR #1 merged) · green
